@@ -1,0 +1,39 @@
+import React, { useState } from "react"; import { Card, CardContent } from "@/components/ui/card"; import { Button } from "@/components/ui/button"; import { Input } from "@/components/ui/input";
+
+const levels = [ { name: "Beginner", difficulty: 1 }, { name: "Intermediate", difficulty: 2 }, { name: "Advanced", difficulty: 3 }, { name: "Grandmaster", difficulty: 4 } ];
+
+function generateQuestion(level) { const max = level * 20; const a = Math.floor(Math.random() * max); const b = Math.floor(Math.random() * max); return { question: ${a} + ${b}, answer: a + b }; }
+
+export default function MathApp() { const [level, setLevel] = useState(levels[0]); const [current, setCurrent] = useState(generateQuestion(1)); const [input, setInput] = useState(""); const [score, setScore] = useState(0);
+
+const checkAnswer = () => { if (parseInt(input) === current.answer) { setScore(score + 1); } setInput(""); setCurrent(generateQuestion(level.difficulty)); };
+
+return ( <div className="p-6 grid gap-4"> <h1 className="text-2xl font-bold">Math Master App</h1>
+
+<div className="flex gap-2">
+    {levels.map((lvl) => (
+      <Button key={lvl.name} onClick={() => {
+        setLevel(lvl);
+        setCurrent(generateQuestion(lvl.difficulty));
+      }}>
+        {lvl.name}
+      </Button>
+    ))}
+  </div>
+
+  <Card>
+    <CardContent className="p-4">
+      <p className="text-lg">Solve: {current.question}</p>
+      <Input
+        value={input}
+        onChange={(e) => setInput(e.target.value)}
+        placeholder="Your answer"
+      />
+      <Button onClick={checkAnswer} className="mt-2">Submit</Button>
+    </CardContent>
+  </Card>
+
+  <p>Score: {score}</p>
+</div>
+
+); }
